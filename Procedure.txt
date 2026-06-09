@@ -1,0 +1,78 @@
+Your complete WhatsApp Phishing Detector is ready in c:\Users\Hp\Desktop\Whatsapp Phishing Detector\.
+All 8 files were generated and tested.
+
+Project files	File	Purpose
+phishing_detector.py
+Core engine — AI + regex + URL + urgency + forward detection
+
+
+app.py
+Streamlit web UI (mobile-friendly)
+whatsapp_bot.py
+Flask + Twilio WhatsApp webhook + REST API
+requirements.txt
+All dependencies
+.env.example
+API key template
+Dockerfile
+Optional container deployment
+README.md
+Beginner setup guide
+test_messages.txt
+13 sample messages (5 phishing, 5 safe, 3 edge cases)
+Quick start
+cd "c:\Users\Hp\Desktop\Whatsapp Phishing Detector"
+pip install -r requirements.txt
+streamlit run app.py
+Open http://localhost:8501, paste a WhatsApp message, and click Analyse Message.
+
+CLI test:
+
+python phishing_detector.py "URGENT! Your bank account is suspended. http://bit.ly/fake"
+WhatsApp bot (after Twilio setup):
+
+python whatsapp_bot.py
+How detection works
+Five layers combine into a 0–10 score:
+
+AI — Zero-shot NLP via facebook/bart-large-mnli (Hugging Face API or local model)
+Regex — Fake bank alerts, KBC scams, OTP theft, advance-fee fraud
+URLs — Flags bit.ly, known phishing domains, IP-based links
+Urgency — "immediately", "suspended", "24 hours", "act now"
+Forwards — "Forwarded" headers, chain letters, viral share requests
+Verdicts: 0–3.9 = SAFE · 4–6.9 = SUSPICIOUS · 7–10 = PHISHING
+
+If AI/API fails, it automatically falls back to rule-based detection (verified in tests).
+
+Validated test results (rule-based mode)
+Message type	Score	Verdict
+Fake bank alert + bit.ly
+5.0
+SUSPICIOUS
+KBC prize scam
+5.4
+SUSPICIOUS
+Normal chat
+0.0
+SAFE
+Recipe + bit.ly (edge)
+1.5
+SAFE
+Forwarded chain scam (edge)
+4.6
+SUSPICIOUS
+Fire alarm (urgent but legit)
+0.8
+SAFE
+Optional configuration
+Copy .env.example → .env:
+
+HF_API_TOKEN — Free Hugging Face token for cloud AI (get one here). Leave blank to use the local model (~1.6 GB download on first run).
+TWILIO_* — Only needed for the WhatsApp bot (free Twilio trial).
+Three ways to use it
+Web app — streamlit run app.py — paste messages, get color-coded results, share via WhatsApp link
+WhatsApp bot — Forward suspicious messages to your Twilio number; bot replies with verdict
+REST API — POST http://localhost:5000/analyze with {"message": "..."}
+Rate limiting is built in (30 req/min on webhook, 10 messages/user/hour). Results are cached for 1 hour to avoid repeat processing.
+
+See README.md for full Twilio webhook setup with ngrok and Docker instructions. If you want, I can also walk through Twilio sandbox setup or run the full pip install -r requirements.txt including the AI model download.

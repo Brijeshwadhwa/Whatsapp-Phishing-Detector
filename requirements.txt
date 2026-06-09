@@ -1,0 +1,23 @@
+# WhatsApp Phishing Detector - Dependencies
+# Install: pip install -r requirements.txt
+
+# Web UI
+streamlit>=1.32.0
+
+# WhatsApp Bot API
+flask>=3.0.0
+flask-limiter>=3.5.0
+twilio>=9.0.0
+python-dotenv>=1.0.0
+
+# AI / NLP (local model – downloads ~1.6 GB on first run)
+transformers>=4.38.0
+torch>=2.2.0
+sentencepiece>=0.2.0
+protobuf>=4.25.0
+
+# HTTP requests (Hugging Face Inference API fallback)
+requests>=2.31.0
+
+# Utilities
+gunicorn>=21.2.0

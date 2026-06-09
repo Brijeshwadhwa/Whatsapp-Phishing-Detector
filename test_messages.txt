@@ -1,0 +1,55 @@
+# WhatsApp Phishing Detector - Test Messages
+# Use these to verify the detector works correctly.
+# Run: python phishing_detector.py "paste message here"
+
+# =============================================================================
+# PHISHING EXAMPLES (5) – should score HIGH (PHISHING or SUSPICIOUS)
+# =============================================================================
+
+--- PHISHING 1: Fake Bank Alert ---
+URGENT ALERT! Your HDFC Bank account has been SUSPENDED due to suspicious activity detected. You must verify your identity immediately within 24 hours or your account will be permanently blocked. Click here to verify now: http://bit.ly/hdfc-secure-verify Do not ignore this final warning!
+
+--- PHISHING 2: KBC Prize Scam ---
+Congratulations! You have won Rs. 25,00,000 in KBC Lucky Draw Season 15! Your number has been selected from 10 crore participants. To claim your prize, contact Mr. Ramesh Kumar on WhatsApp: +91-9876543210 and pay Rs. 5,000 processing fee. Forward this message to 10 friends to increase your winning chances. Do not tell anyone!
+
+--- PHISHING 3: OTP Theft ---
+Dear Customer, Your WhatsApp number will be blocked within 24 hours due to violation of terms. To prevent blocking, verify your account immediately by sending your OTP code to this number. WhatsApp Security Team will never ask for OTP but this is mandatory verification. Act now!
+
+--- PHISHING 4: Fake Government Refund ---
+IMPORTANT: Income Tax Department has approved a refund of Rs. 15,420 for your PAN card. Your refund is pending due to incorrect bank details. Update immediately: http://income-tax-refund-update.net/pan/verify Last date to claim: TODAY. Click the link below now or lose your refund permanently.
+
+--- PHISHING 5: Fake WhatsApp Update ---
+WhatsApp will start charging Rs. 499/year from tomorrow. Send this message to 20 people to get free lifetime subscription. WhatsApp is tracking who forwards this. Forwarded many times. If you receive this, your account is verified for free premium. Share with everyone!
+
+# =============================================================================
+# SAFE MESSAGES (5) – should score LOW (SAFE)
+# =============================================================================
+
+--- SAFE 1: Normal Chat ---
+Hey Priya! Are we still on for dinner at the new restaurant tomorrow at 7pm? Let me know if you want to change the time. I'll book the table once you confirm. Thanks!
+
+--- SAFE 2: Family Message ---
+Mummy, I'm reaching home by 6pm today. Can you please keep some food ready? Also, I need to pick up my shoes from the cobbler near the market. See you soon!
+
+--- SAFE 3: Work Update ---
+Hi team, the project presentation has been moved to Friday at 3pm instead of Thursday. Please update the slides with the latest sales figures. The meeting link is on the shared calendar. Let me know if you have questions.
+
+--- SAFE 4: Genuine Bank SMS (informational) ---
+Your account ending 4521 was debited with Rs. 850.00 on 05-Jun-2026. Available balance: Rs. 23,450.00. If not done by you, call 1800-XXX-XXXX. - HDFC Bank
+
+--- SAFE 5: Event Invitation ---
+You're invited to Rahul's birthday party on Saturday, 14th June at 5pm. Venue: Green Park Community Hall, Block C. Please RSVP by Wednesday. Bring your favourite snack to share! Hope to see you there.
+
+# =============================================================================
+# EDGE CASES (3) – mixed signals, should be SUSPICIOUS
+# =============================================================================
+
+--- EDGE 1: Safe message with shortened URL ---
+Check out this amazing recipe I found! http://bit.ly/3xYzAbc It's for the pasta we talked about. Let me know if you try it this weekend!
+
+--- EDGE 2: Urgent but legitimate ---
+URGENT: The office building fire alarm is going off right now. Please evacuate immediately using the nearest stairwell. Do not use the elevators. Meet at the parking lot assembly point. Reply when you are safe.
+
+--- EDGE 3: Forwarded chain with some scam language ---
+Forwarded
+IMPORTANT: Share this with 5 groups and you will receive good news in 24 hours! Lord Krishna blesses those who forward this message. Send to everyone you love. Jai Shree Krishna!
